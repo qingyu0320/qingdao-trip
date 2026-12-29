@@ -1,0 +1,603 @@
+<title>青岛跨年行程单</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="青岛元旦跨年三天三夜情侣慢游行程单。按天列出时间线：到达日跨年夜活动、老城喂海鸥、八大关海岸线、返程日安排。附必吃美食清单、预约提醒、穿衣与交通贴士。类似一份手机可查的旅行备忘录。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Layout: single-column day timeline; sticky-free phone document with wide breathing room. */
+  :root {
+    --bg: #EEF3F5;
+    --bg-band: #E3EBEE;
+    --card: #FFFFFF;
+    --fg: #17262E;
+    --fg-soft: #4A6270;
+    --line: #C9D7DC;
+    --sea: #0F6E7C;
+    --sea-soft: #DCEDEF;
+    --gold: #A96B12;
+    --gold-soft: #F5E8D2;
+    --alert: #8C3B2E;
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --serif: "Noto Serif SC", "Songti SC", serif;
+    --mono: "Space Grotesk", "Noto Sans SC", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D171C;
+      --bg-band: #132229;
+      --card: #18282F;
+      --fg: #E4EEF1;
+      --fg-soft: #9BB2BC;
+      --line: #2C414A;
+      --sea: #74C4CF;
+      --sea-soft: #1A333B;
+      --gold: #E2A94E;
+      --gold-soft: #35291193;
+      --alert: #E58C7B;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0D171C;
+    --bg-band: #132229;
+    --card: #18282F;
+    --fg: #E4EEF1;
+    --fg-soft: #9BB2BC;
+    --line: #2C414A;
+    --sea: #74C4CF;
+    --sea-soft: #1A333B;
+    --gold: #E2A94E;
+    --gold-soft: #35291193;
+    --alert: #E58C7B;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.75;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2rem 4rem;
+  }
+  .wrap { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2.25rem; }
+
+  /* —— 报头 —— */
+  .masthead { display: flex; flex-direction: column; gap: 0.75rem; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sea);
+    font-weight: 700;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 6vw, 2.6rem);
+    line-height: 1.25;
+    font-weight: 700;
+    text-wrap: balance;
+    margin: 0;
+  }
+  .dek { color: var(--fg-soft); max-width: 34em; margin: 0; }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.6rem;
+  }
+  .fact {
+    background: var(--bg-band);
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .fact dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--fg-soft);
+    text-transform: uppercase;
+    font-family: var(--mono);
+  }
+  .fact dd { margin: 0; font-weight: 500; line-height: 1.45; }
+
+  /* —— 章节 —— */
+  section { display: flex; flex-direction: column; gap: 1rem; }
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    text-wrap: balance;
+  }
+  .day-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--sea);
+    background: var(--sea-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  p { margin: 0; }
+  .note { color: var(--fg-soft); font-size: 0.92rem; }
+
+  /* —— 时间线 —— */
+  .timeline { display: flex; flex-direction: column; gap: 0.85rem; }
+  .stop {
+    display: grid;
+    grid-template-columns: 4.2rem 1fr;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+  .stop time {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--sea);
+    padding-top: 0.15rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .stop-body {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .stop-body h3 { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: baseline; }
+  .pill {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--sea-soft);
+    color: var(--sea);
+    white-space: nowrap;
+  }
+  .pill.hot { background: var(--gold-soft); color: var(--gold); }
+  .stop-body p { font-size: 0.93rem; color: var(--fg-soft); }
+
+  /* —— 跨年卡片 —— */
+  .nye-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .nye {
+    border-left: 3px solid var(--gold);
+    background: var(--card);
+    border-radius: 0 12px 12px 0;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .nye h3 { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: baseline; }
+  .nye .where { font-size: 0.86rem; color: var(--fg-soft); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .nye p { font-size: 0.92rem; color: var(--fg-soft); }
+  .choice {
+    background: var(--gold-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.95rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .choice h3 { color: var(--gold); }
+
+  /* —— 美食 —— */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.75rem;
+  }
+  .food {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .food h3 { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: baseline; }
+  .food .where { font-size: 0.82rem; color: var(--sea); font-family: var(--mono); }
+  .food p { font-size: 0.9rem; color: var(--fg-soft); }
+  .must-eat { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .must-eat li {
+    list-style: none;
+    background: var(--sea-soft);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 0.28rem 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  ul.plain { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+  /* —— 提示 —— */
+  .tips { display: flex; flex-direction: column; gap: 0.65rem; }
+  .tip {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.55rem;
+    align-items: start;
+    min-width: 0;
+  }
+  .tip-mark {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--sea);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .tip p { font-size: 0.93rem; }
+  .tip strong { color: var(--fg); }
+  .warn {
+    background: var(--gold-soft);
+    border-radius: 12px;
+    padding: 0.95rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .warn h3 { color: var(--gold); }
+  .warn p { font-size: 0.92rem; color: var(--fg); }
+
+  /* —— 页脚 —— */
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--fg-soft);
+  }
+  footer a { color: var(--sea); }
+
+  @media (max-width: 420px) {
+    .stop { grid-template-columns: 1fr; gap: 0.3rem; }
+    .stop time { padding-top: 0; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Qingdao · New Year's Eve</p>
+    <h1>青岛跨年行程单</h1>
+    <p class="dek">情侣两人 · 元旦慢游版。12月31日下午两点半青岛站到达，1月3日傍晚六点返程，住五四广场山东路。每天只排三四站，留足喝咖啡和发呆的时间。</p>
+    <p class="note"><a href="qingdao-route-post.html" style="color:var(--sea)">→ 路线图海报版（含手绘总览地图，可逐卡截图）</a></p>
+    <dl class="facts">
+      <div class="fact"><dt>时间</dt><dd>12.31 — 1.3<br>共 3 晚 4 天</dd></div>
+      <div class="fact"><dt>抵达</dt><dd>12.31 14:30<br>青岛站</dd></div>
+      <div class="fact"><dt>返程</dt><dd>1.3 18:00<br>青岛站</dd></div>
+      <div class="fact"><dt>住宿</dt><dd>全季 · 五四广场山东路店</dd></div>
+    </dl>
+  </header>
+
+  <section aria-labelledby="wx">
+    <h2 id="wx"><span class="day-tag">12.29 更新</span>出行天气</h2>
+    <p class="note">预报抓取于 12 月 28 日。这几天赶上寒潮 + 大风，行程已按天气排过：最冷的 1.1 走有遮挡的老城，放晴的 1.2 走开阔海岸线。</p>
+    <dl class="facts">
+      <div class="fact"><dt>12.31 · 小雪</dt><dd>−4 ~ 7℃<br>体感最低 −11℃<br>北风阵风 9 级</dd></div>
+      <div class="fact"><dt>1.1 · 阴</dt><dd>−5 ~ −3℃<br>全天冰点下<br>阵风 8 级</dd></div>
+      <div class="fact"><dt>1.2 · 晴间多云</dt><dd>−4 ~ 2℃<br>体感 −9 ~ −5℃<br>风力减小</dd></div>
+      <div class="fact"><dt>1.3 · 晴</dt><dd>−2 ~ 7℃<br>体感 −6 ~ 1℃<br>适合返程</dd></div>
+    </dl>
+    <div class="warn">
+      <h3>跨年寒潮穿搭</h3>
+      <p>羽绒服 + 防风外壳（冲锋衣/硬壳都行）+ 帽子 + 围巾 + 加绒手套 + 暖宝宝若干。鞋子必须防滑（12.31 可能有雪，1.2 清晨易结冰）。手机低温掉电快，贴暖宝宝或揣内袋，充电宝充满。海边每站 20–30 分钟就进室内回暖。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="nye">
+    <h2 id="nye"><span class="day-tag">12.31 晚</span>跨年夜 · 海边热闹版</h2>
+    <p class="note">酒店位置正好卡在跨年主会场边：五四广场—奥帆中心—情人坝沿海一线，走路就能到，不用赶车。已锁定海边版，按寒潮做了防风安排。</p>
+    <div class="nye-list">
+      <div class="nye">
+        <h3>浮山湾 · 奥帆中心跨年夜 <span class="pill hot">离酒店最近</span></h3>
+        <p class="where">12.31 — 1.3 ｜ 五四广场 → 奥帆中心 → 情人坝沿海</p>
+        <p>跨年主会场区域，灯光、人群、海边氛围都在这条线上。同期还有「万市鸥K · 冬日鸥遇」市集（浮山湾沿海，12.31—1.3），可以边逛边等倒数。</p>
+      </div>
+      <div class="nye">
+        <h3>青岛曲艺社跨年相声大会 <span class="pill">室内暖和</span></h3>
+        <p class="where">12.31 19:30 ｜ 永安大戏院（市南区人民二路6甲-3号）</p>
+        <p>曲艺社成立十五周年的千人跨年场，笑到零点的仪式感。怕冷、不想在海边吹风的话，这是最舒服的跨年方式。记得提前订票。</p>
+      </div>
+      <div class="nye">
+        <h3>老城跨年音乐会 & 海滨跨年</h3>
+        <p class="where">12.31 当晚 ｜ 大鲍岛文化休闲街区 / 栈桥景区（12.31—1.3）</p>
+        <p>大鲍岛「正青春」跨年音乐会偏烟火气，栈桥老城海滨跨年更松弛。适合白天在老城玩、晚上就近倒数的节奏。</p>
+      </div>
+      <div class="nye">
+        <h3>Livehouse 倒计时场</h3>
+        <p class="where">12.31 19:30–23:59 ｜ 薄荷 MINT LIVE（市北区）；22:30 起 ｜ 纺织谷「你好2027」派对</p>
+        <p>想要音乐现场倒数的选这里，跨到零点后打车回酒店不远。</p>
+      </div>
+    </div>
+    <div class="choice">
+      <h3>已锁定：海边热闹版（防风改款）</h3>
+      <p><strong>17:00</strong> 早吃晚饭，吃饱了才扛冻 → <strong>19:00</strong> 浮山湾「冬日鸥遇」市集 + 奥帆中心沿海看灯光，站位选五四广场建筑群一侧，比情人坝末端扛风 → <strong>23:40</strong> 就位倒数 → <strong>00:05</strong> 速战速决走回酒店（约 10 分钟）。</p>
+      <p><strong>回暖点：</strong>市集棚子、万象城、酒店大堂轮流钻；带个保温杯装热饮。每冻 20–30 分钟进室内缓一缓。</p>
+      <p><strong>Plan B：</strong>风雪实在太大就撤到商场/酒店看灯光秀，或去曲艺社相声场（永安大戏院，19:30 开场，票当天可能还有）。</p>
+    </div>
+    <div class="warn">
+      <h3>期望管理（重要）</h3>
+      <p>青岛全市禁放烟花，奥帆中心对面楼体往年也只有常规灯光秀，没有大型倒计时烟花——跨年气氛主要靠灯光、人群和市集。今晚大风降温，体感可到 −11℃，海边站久会冻透；散场人流集中，步行回酒店最稳。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="d1">
+    <h2 id="d1"><span class="day-tag">Day 1 · 12.31</span>到达 + 跨年</h2>
+    <p class="note">原则：路上不折腾，把体力留给晚上。</p>
+    <div class="timeline">
+      <div class="stop">
+        <time>14:30</time>
+        <div class="stop-body">
+          <h3>青岛站到站 <span class="pill">德式老车站</span></h3>
+          <p>青岛站本身就是红瓦黄墙的百年德式建筑，出站前拍两张。今天先不逛栈桥——海鸥早上最活跃，留给明天。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>15:00</time>
+        <div class="stop-body">
+          <h3>午餐 · 33号大院·青岛总店 <span class="pill hot">站旁步行可达</span></h3>
+          <p>20 多年本帮菜老店，就在青岛站附近。招牌当家肉（浓油赤酱拌饭一绝）、海肠捞饭、全家福水饺、大虾疙瘩汤。人均约 65，下午茶时段基本不排队——正好避开饭点高峰。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>16:30</time>
+        <div class="stop-body">
+          <h3>酒店办入住</h3>
+          <p>青岛站 → 五四广场：地铁 3 号线约 20 分钟，或打车。到酒店放行李、休整、换厚衣服。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>19:00</time>
+        <div class="stop-body">
+          <h3>跨年夜 · 海边倒数 <span class="pill hot">高光</span></h3>
+          <p>今晚不安排正餐：浮山湾「冬日鸥遇」市集有小吃摊，或外卖到酒店再出门。市集看灯光 → 五四广场一侧就位倒数 → 速回酒店。保暖方案见上方跨年篇。</p>
+        </div>
+      </div>
+      </div>
+  </section>
+
+  <section aria-labelledby="d2">
+    <h2 id="d2"><span class="day-tag">Day 2 · 1.1</span>早市 + 老城喂海鸥</h2>
+    <p class="note">全天气温都在冰点下（体感 −13℃），所以这天排早市和老城：有室内摊区、有暖气小店，冷了随时钻进教堂、咖啡馆和馆子。早市要空腹赶早，吃完正好顺路去栈桥。元旦的老城是淡季红利期，人比夏天少一半。</p>
+    <div class="timeline">
+      <div class="stop">
+        <time>07:30</time>
+        <div class="stop-body">
+          <h3>海泊河早市 <span class="pill hot">新增 · 空腹去</span></h3>
+          <p>打车定位「海泊河早市」（市北区），酒店出发约 15–20 分钟。5:00 开市、11:30 陆续收摊。<strong>打卡路线：</strong>山东大包（大虾包 / 海菜排骨包，在鞍山路上，不在主街）→ 冉妹香炸肉丸（农贸市场 5 号门进直走到底，免费试吃，炸梅肉必点）→ 新吉豆腐脑（本溪路，小份 3.5，咸口胡辣汤浇头）+ 正对面的哈饼（韭菜盒子式，现做）→ 终点站胖子火烧砂锅馄饨（空调足，全家福馄饨 + 火烧，买别家的也能坐进来吃）。备选：香满岛包子（肉包 1.5）、海阳喜饼屋（排队王）、三合面大饼子。海鲜区早点去货新鲜、晚点折扣多，旁边有代加工。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>10:45</time>
+        <div class="stop-body">
+          <h3>栈桥 · 喂海鸥 <span class="pill hot">冬日限定</span></h3>
+          <p>打车约 20 分钟。导航搜<strong>【栈桥·回澜阁】，从太平路一侧进</strong>。西伯利亚海鸥每年 11 月飞来过冬，待到次年 4 月，栈桥那片最密。带点面包碎或油条，拍回澜阁用横构图。免费。避开中午——顶光全是背影。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>11:45</time>
+        <div class="stop-body">
+          <h3>圣弥厄尔大教堂（天主教堂）</h3>
+          <p>导航搜<strong>【圣弥厄尔大教堂 · 浙江路 15 号】，正门在浙江路</strong>，上午的光正好打在正门上。外观免费，内部 10 元现场扫码购票，有 1930 年代穹顶壁画《创世纪》。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>13:00</time>
+        <div class="stop-body">
+          <h3>午餐 · 吕氏疙瘩汤 <span class="pill">20 多年鲁菜老店</span></h3>
+          <p>就在天主教堂附近。招牌海鲜疙瘩汤、老青岛炸虾仁、全家福水饺。早市吃撑了两人分着尝尝就行，别硬拼。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>14:30</time>
+        <div class="stop-body">
+          <h3>龙江路漫画街 → 大学路网红墙</h3>
+          <p>龙江路满墙彩绘和小店，路窄慢慢走；大学路转角红墙是青岛出镜率最高的街角，免费，拍完往旁边小街走。想少爬坡就打车到信号山西门。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>16:00</time>
+        <div class="stop-body">
+          <h3>信号山公园 <span class="pill hot">傍晚上正好</span></h3>
+          <p>老城观景台，楼顶转一圈看全红屋顶、栈桥和海。公园免费，观景楼另买票。攻略提醒：信号山和小鱼山看的是同一片红瓦，<strong>二选一即可</strong>，傍晚的光最好。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>17:30</time>
+        <div class="stop-body">
+          <h3>大鲍岛 / 中山路晚饭</h3>
+          <p>主街一半是连锁店，<strong>往支巷拐：四方路、黄岛路</strong>，老楼、院墙、石板路都在里面。劈柴院十分钟走完、全是游客摊，路过看一眼就行。累了打车回酒店。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="d3">
+    <h2 id="d3"><span class="day-tag">Day 3 · 1.2</span>八大关 + 东岸海岸线</h2>
+    <p class="note">天气转晴、风力减小，是全程最适合在海边走的一天，所以把开阔海岸线放在这里。这条线几乎都在酒店以南，不用赶路，走到哪算哪。</p>
+    <div class="timeline">
+      <div class="stop">
+        <time>09:30</time>
+        <div class="stop-body">
+          <h3>八大关 + 第二海水浴场</h3>
+          <p>导航搜<strong>【花石楼】或【太平角公园】，两头进、中间小街串起来</strong>。别只走海边那条道——精华在往里的<strong>太平角一路、湛山三路</strong>，红瓦小楼藏在树荫里。街区免费。第二海水浴场从八大关往下走就到，淡季人少安静。下午四点后光变柔，爱拍照的话可以傍晚回来补一圈。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>12:00</time>
+        <div class="stop-body">
+          <h3>午餐 · 福多多家常菜馆（台东店）</h3>
+          <p>本地人盖章的社区店。海肠捞饭（约 78 元）是招牌，配烧烤。海鲜爱好者也可以换成鸿顺海鲜大排档：椒盐皮皮虾、海螺片。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>14:00</time>
+        <div class="stop-body">
+          <h3>奥帆中心 → 情人坝 → 燕儿岛 / 小麦岛 <span class="pill">二选一</span></h3>
+          <p>从奥帆中心沿海走到情人坝，再往东：小麦岛公园慢悠悠一圈一小时；燕儿岛更野一点。奥帆<strong>日落前后拍帆船最好看</strong>，灯光起来之后海边才有味道。时间紧就只走一半，坐着吹风也算完成任务。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>17:00</time>
+        <div class="stop-body">
+          <h3>五四广场日落 + 浮山湾灯光秀</h3>
+          <p>「五月的风」就在酒店旁。白天只是广场加海风，<strong>傍晚亮灯才有味道</strong>，对岸灯光秀倒映海面。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>19:00</time>
+        <div class="stop-body">
+          <h3>台东步行街夜市 <span class="pill">敞开吃</span></h3>
+          <p>好几条美食街连在一起，烤鱿鱼、锅贴、排骨米饭、袋装啤酒一路吃过去。跨年假期人多热闹，管好手机就好。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="d4">
+    <h2 id="d4"><span class="day-tag">Day 4 · 1.3</span>收尾 + 返程</h2>
+    <div class="timeline">
+      <div class="stop">
+        <time>09:30</time>
+        <div class="stop-body">
+          <h3>睡到自然醒</h3>
+          <p>今天只有一个硬指标：18:00 的火车。上午随便安排。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>10:30</time>
+        <div class="stop-body">
+          <h3>二选一：云上海天 或 老城补漏 <span class="pill">看体力</span></h3>
+          <p><strong>轻松版：</strong>云上海天（海天中心高层观景，五四广场旁）俯瞰海湾，室内暖和，完事逛商场买手信。<strong>补漏版：</strong>打车去琴屿路 + 小青岛，人少景美的海岸，或者把昨天没去成的燕儿岛/小麦岛补上。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>13:00</time>
+        <div class="stop-body">
+          <h3>最后一顿青岛味</h3>
+          <p>鲅鱼水饺、海肠捞饭、排骨米饭——哪样还没吃就补哪样。饭后回酒店取行李。</p>
+        </div>
+      </div>
+      <div class="stop">
+        <time>16:00</time>
+        <div class="stop-body">
+          <h3>出发去青岛站 <span class="pill hot">别踩点</span></h3>
+          <p>打车约 20 分钟。元旦假期返程高峰，建议 16:30 前到站，宁可在候车室多坐半小时。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="food">
+    <h2 id="food">美食清单</h2>
+    <ul class="plain must-eat">
+      <li>海肠捞饭</li>
+      <li>全家福 / 鲅鱼水饺</li>
+      <li>海鲜疙瘩汤</li>
+      <li>排骨米饭</li>
+      <li>锅贴</li>
+      <li>椒盐皮皮虾</li>
+      <li>袋装啤酒</li>
+    </ul>
+    <div class="food-grid">
+      <div class="food">
+        <h3>33号大院·青岛本帮菜 <span class="pill hot">12.31 午餐</span></h3>
+        <p class="where">总店在青岛站旁；五四广场店在银座 6 楼（浮山所站）</p>
+        <p>20 多年本帮菜。当家肉、海肠捞饭、全家福水饺、大虾疙瘩汤、杂鱼锅加拌面。人均约 65，大众点评特价区常有双人套餐。饭点排队约 1 小时，错峰或提前取号。</p>
+      </div>
+      <div class="food">
+        <h3>海泊河早市 <span class="pill hot">1.1 早上</span></h3>
+        <p class="where">市北区 ｜ 05:00–12:00（11:30 收摊）</p>
+        <p>山东大包（大虾包、海菜排骨包）、冉妹炸肉丸（炸梅肉）、新吉豆腐脑 + 哈饼、胖子火烧砂锅馄饨、香满岛包子。空腹去，边走边吃，终点站坐店里。</p>
+      </div>
+      <div class="food">
+        <h3>吕氏疙瘩汤</h3>
+        <p class="where">天主教堂附近 ｜ 鲁菜</p>
+        <p>本地人带路的 20 多年老店。海鲜疙瘩汤（招牌）、老干妈煸鱿鱼、老青岛炸虾仁、全家福水饺、蛋黄鸡翅、香辣蟹拌面。</p>
+      </div>
+      <div class="food">
+        <h3>福多多家常菜馆</h3>
+        <p class="where">台东店等三家 ｜ 家常菜</p>
+        <p>海肠捞饭约 78 元，价格感人；烧烤加分。评分不高但本地人认可——好店常常不刷分。</p>
+      </div>
+      <div class="food">
+        <h3>双合园</h3>
+        <p class="where">市区多店 ｜ 海鲜水饺</p>
+        <p>很多人「抵达青岛第一顿」的选择，海鲜水饺皮薄馅大。适合 12.31 晚上或返程日中午。</p>
+      </div>
+      <div class="food">
+        <h3>鸿顺海鲜大排档</h3>
+        <p class="where">大排档 ｜ 海鲜</p>
+        <p>椒盐皮皮虾是特色，海肠捞饭、辣炒海螺片也对味。适合两个人点几个菜配啤酒。</p>
+      </div>
+      <div class="food">
+        <h3>添福菜馆 & 一品鲜鱼锅贴</h3>
+        <p class="where">菜场里 / 街边 ｜ 烟火气</p>
+        <p>添福在菜市场里，南乳酥肉出名，买完海鲜可以拎去加工；一品鲜鱼锅贴是街坊级锅贴店。</p>
+      </div>
+      <div class="food">
+        <h3>台东步行街夜市</h3>
+        <p class="where">市北区台东 ｜ 夜市</p>
+        <p>万和春排骨米饭、各种小吃摊，从街头吃到街尾。人多热闹，管好手机。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="nav">
+    <h2 id="nav">导航关键词（照着搜，不绕路）</h2>
+    <div class="tips">
+      <div class="tip"><span class="tip-mark">01</span><p><strong>栈桥</strong> → 搜【栈桥 · 回澜阁】，从太平路一侧进。别只搜"栈桥"。</p></div>
+      <div class="tip"><span class="tip-mark">02</span><p><strong>教堂</strong> → 搜【圣弥厄尔大教堂 · 浙江路 15 号】，正门在浙江路。</p></div>
+      <div class="tip"><span class="tip-mark">03</span><p><strong>八大关</strong> → 搜【花石楼】或【太平角公园】，两头进、中间小街串起来。</p></div>
+      <div class="tip"><span class="tip-mark">04</span><p><strong>曲艺社相声</strong> → 搜【中山路 67 号 悦喜客来】，电梯上四楼，地铁 1 号线中山路站。</p></div>
+      <div class="tip"><span class="tip-mark">05</span><p><strong>看相声的场次</strong>：常规场周五至周日（1.1、1.2 正好是周五六），80 元一场 90 分钟，一楼检票再上四楼，<strong>提前 20 分钟到</strong>。12.31 跨年场在永安大戏院。</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tips">
+    <h2 id="tips">实用贴士</h2>
+    <div class="tips">
+      <div class="tip"><span class="tip-mark">01</span><p><strong>穿衣（按寒潮准备）：</strong>羽绒服 + 防风外壳 + 帽子 + 围巾 + 加绒手套 + 暖宝宝。海边湿冷刺骨，跨年夜体感可到 −11℃。鞋子必须防滑，12.31 可能有雪、1.2 清晨易结冰。</p></div>
+      <div class="tip"><span class="tip-mark">02</span><p><strong>喂海鸥：</strong>早上八九点最给面子，下午吃饱了就散了。栈桥边有卖鸥食的，面包碎油条也行。风大时海鸥飞得低、更出片。</p></div>
+      <div class="tip"><span class="tip-mark">03</span><p><strong>免费直接去：</strong>栈桥、八大关、信号山、小鱼山、小麦岛、五四广场、奥帆中心、情人坝、大学路、中山公园、台东步行街。</p></div>
+      <div class="tip"><span class="tip-mark">04</span><p><strong>需要预约：</strong>海军博物馆（免费但需提前 7 天实名预约，周一闭馆，核潜艇名额极少）。天主教堂内部 10 元现场买即可。啤酒博物馆据说已闭馆，行程未安排；崂山登高按意愿取消。</p></div>
+      <div class="tip"><span class="tip-mark">05</span><p><strong>交通：</strong>老城景点集中，步行 + 打车最舒服；青岛站 ↔ 五四广场地铁 3 号线直达。12.31 有雪，打车/地铁多预留 20 分钟。跨年夜散场人流集中，步行回酒店最稳。</p></div>
+      <div class="tip"><span class="tip-mark">06</span><p><strong>电子设备：</strong>低温掉电快，手机贴暖宝宝或揣内袋，充电宝充满带身上。拍照时手套别摘太久。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>行程依据小红书高赞攻略与 2027 青岛跨年活动汇总整理，天气预报抓取于 12.28（Open-Meteo）。活动场次、天气、营业时间出行前建议再确认一遍。</p>
+    <p>已按你们的决定更新：跨年选海边热闹版、不爬山、啤酒博物馆划掉。路线可随时改。</p>
+  </footer>
+
+</div>

@@ -1,0 +1,505 @@
+<title>青岛跨年路线图</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="小红书风格的青岛元旦跨年路线图海报。封面加总览手绘地图加逐日路线卡：跨年夜海边倒数、老城喂海鸥、八大关海岸线、返程日。每张卡片可截图存手机照着走，含美食清单和寒潮贴士。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&family=ZCOOL+KuaiLe&display=swap">
+<style>
+  /* Layout concept: stacked 3:4-ish poster cards on a sticker-collage ground — cover, overview map, one route card per day. */
+  :root {
+    --ground: #E8D9C3;
+    --paper: #FFF8EC;
+    --ink: #2E2620;
+    --ink-soft: #7A6A58;
+    --line: #E4D3BC;
+    --red: #F0432E;
+    --gold: #E8912D;
+    --blue: #2E7FA8;
+    --mint: #2FA77E;
+    --sea: #A9D3E4;
+    --sea-deep: #6FB3CE;
+    --chip: #FFE8CC;
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --display: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
+    --mono: "Space Grotesk", "Noto Sans SC", sans-serif;
+    color-scheme: light;
+  }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 1.5rem 3.5rem;
+  }
+  .deck {
+    max-width: 26rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  /* —— 海报卡 —— */
+  .card {
+    background: var(--paper);
+    border-radius: 22px;
+    padding: 1.35rem 1.25rem 1.5rem;
+    box-shadow: 0 10px 24px rgba(90, 60, 20, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+    position: relative;
+  }
+  .tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(255, 214, 130, 0.85);
+    border-radius: 3px;
+    padding: 0.18rem 1.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+  }
+
+  /* —— 封面 —— */
+  .cover { align-items: stretch; text-align: center; gap: 1rem; }
+  .sticker-row { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+  .sticker {
+    font-family: var(--display);
+    font-size: 0.95rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    background: var(--red);
+    color: #FFF6E9;
+    transform: rotate(-3deg);
+  }
+  .sticker.alt { background: var(--blue); transform: rotate(2deg); }
+  .sticker.gold { background: var(--gold); transform: rotate(-1deg); }
+  .cover h1 {
+    font-family: var(--display);
+    font-size: clamp(2.1rem, 9vw, 2.75rem);
+    line-height: 1.3;
+    margin: 0;
+    color: var(--red);
+    letter-spacing: 0.03em;
+  }
+  .cover .sub {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: center; }
+  .chip {
+    background: var(--chip);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .chip.mono { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cover .foot {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+  .cover .big-emoji { font-size: 1.9rem; letter-spacing: 0.35em; }
+
+  /* —— 卡头 —— */
+  .card-head { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+  .day-dot {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #FFF8EC;
+    font-family: var(--display);
+    font-size: 1.05rem;
+    flex: none;
+  }
+  .d1 { background: var(--gold); }
+  .d2 { background: var(--red); }
+  .d3 { background: var(--blue); }
+  .d4 { background: var(--mint); }
+  .card-head h2 {
+    font-family: var(--display);
+    font-size: 1.45rem;
+    margin: 0;
+    line-height: 1.35;
+    flex: 1 1 8rem;
+    min-width: 0;
+  }
+  .wx-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--chip);
+    border-radius: 999px;
+    padding: 0.22rem 0.65rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  /* —— 竖向路线 —— */
+  .route { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .route li {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    gap: 0.7rem;
+    min-width: 0;
+    position: relative;
+    padding-bottom: 0.85rem;
+  }
+  .route li:last-child { padding-bottom: 0; }
+  .route li::before {
+    content: "";
+    position: absolute;
+    left: 0.83rem;
+    top: 1.55rem;
+    bottom: 0.15rem;
+    border-left: 3px dotted var(--line);
+  }
+  .route li:last-child::before { display: none; }
+  .pin {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--chip);
+    border: 2.5px solid var(--red);
+    color: var(--red);
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+    z-index: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .d1r .pin { border-color: var(--gold); color: var(--gold); }
+  .d3r .pin { border-color: var(--blue); color: var(--blue); }
+  .d4r .pin { border-color: var(--mint); color: var(--mint); }
+  .stop-txt { min-width: 0; }
+  .stop-txt .t {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .stop-txt .n { font-weight: 700; }
+  .stop-txt p { margin: 0.15rem 0 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.55; }
+
+  .callout {
+    background: var(--chip);
+    border-radius: 12px;
+    padding: 0.75rem 0.95rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .callout strong { color: var(--red); }
+  .callout.cool strong { color: var(--blue); }
+
+  /* —— 地图 —— */
+  figure { margin: 0; display: flex; flex-direction: column; gap: 0.65rem; min-width: 0; }
+  .map-frame {
+    background: #FDF2E2;
+    border-radius: 16px;
+    padding: 0.55rem;
+    border: 2px solid var(--line);
+    min-width: 0;
+    overflow: hidden;
+  }
+  .map-frame svg { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.55; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.55rem 0.9rem; font-size: 0.82rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .swatch { width: 1.15rem; border-top: 3px dashed currentColor; display: inline-block; }
+  .sw-d1 { color: var(--gold); }
+  .sw-d2 { color: var(--red); }
+  .sw-d3 { color: var(--blue); }
+  .sw-d4 { color: var(--mint); }
+
+  /* —— 美食 / 贴士 —— */
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tag-cloud li {
+    list-style: none;
+    background: var(--red);
+    color: #FFF8EC;
+    border-radius: 999px;
+    padding: 0.32rem 0.85rem;
+    font-family: var(--display);
+    font-size: 0.95rem;
+    transform: rotate(-1.5deg);
+  }
+  .tag-cloud li:nth-child(2n) { background: var(--blue); transform: rotate(1.5deg); }
+  .tag-cloud li:nth-child(3n) { background: var(--mint); transform: rotate(-0.5deg); }
+  .shop-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .shop {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.55rem;
+    align-items: start;
+    min-width: 0;
+  }
+  .shop .badge {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--chip);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 0.25rem 0.55rem;
+    white-space: nowrap;
+  }
+  .shop p { margin: 0; font-size: 0.88rem; min-width: 0; }
+  .shop p b { font-size: 0.95rem; }
+  .tips { display: flex; flex-direction: column; gap: 0.55rem; }
+  .tip-row { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.55rem; min-width: 0; }
+  .tip-row .no {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--red);
+  }
+  .tip-row p { margin: 0; font-size: 0.88rem; }
+
+  .card footer {
+    border-top: 2px dashed var(--line);
+    padding-top: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 380px) {
+    .card { padding: 1.15rem 1rem 1.25rem; }
+  }
+</style>
+
+<div class="deck">
+
+  <!-- 封面 -->
+  <section class="card cover" aria-label="封面">
+    <div class="sticker-row">
+      <span class="sticker">元旦跨年</span>
+      <span class="sticker alt">海边倒数</span>
+      <span class="sticker gold">冬日海鸥</span>
+    </div>
+    <h1>青岛跨年<br>4天3夜路线图</h1>
+    <p class="sub">情侣慢游版 · 不特种兵 · 每天四五个点</p>
+    <div class="big-emoji">🕊️ ❄️ 🎆</div>
+    <div class="chip-row">
+      <span class="chip mono">12.31 — 1.3</span>
+      <span class="chip">住五四广场</span>
+      <span class="chip">青岛站往返</span>
+    </div>
+    <p class="foot">往右翻 · 总览地图 → 逐日路线 → 美食贴士</p>
+  </section>
+
+  <!-- 总览地图 -->
+  <section class="card" aria-label="总览地图">
+    <div class="tape">DAY 1–4 总览</div>
+    <div class="card-head">
+      <h2>四天怎么走</h2>
+      <span class="wx-tag">以酒店为枢纽</span>
+    </div>
+    <figure>
+      <div class="map-frame">
+        <svg viewBox="0 0 800 520" role="img" aria-label="青岛四天路线示意：酒店在五四广场，第二天先北上海泊河早市再向西走老城，第三天沿东岸海岸线，第一天和第四天在青岛站与浮山湾一线。">
+          <defs>
+            <marker id="arr-gold" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,0 8,4 0,8" fill="#E8912D"/></marker>
+            <marker id="arr-red" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,0 8,4 0,8" fill="#F0432E"/></marker>
+            <marker id="arr-blue" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,0 8,4 0,8" fill="#2E7FA8"/></marker>
+            <marker id="arr-mint" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,0 8,4 0,8" fill="#2FA77E"/></marker>
+          </defs>
+
+          <!-- 陆地与海 -->
+          <rect x="0" y="0" width="800" height="520" fill="#FDF2E2"/>
+          <path d="M0,430 C90,412 170,438 260,428 C360,416 430,404 520,418 C610,432 700,448 800,436 L800,520 L0,520 Z" fill="#A9D3E4"/>
+          <path d="M0,430 C90,412 170,438 260,428 C360,416 430,404 520,418 C610,432 700,448 800,436" fill="none" stroke="#6FB3CE" stroke-width="4"/>
+          <path d="M40,478 C120,462 200,486 300,472" fill="none" stroke="#6FB3CE" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          <path d="M480,470 C560,456 640,478 740,466" fill="none" stroke="#6FB3CE" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          <text x="26" y="504" font-family="Noto Sans SC, sans-serif" font-size="17" fill="#2E7FA8" font-weight="700">胶州湾 · 黄海</text>
+          <text x="612" y="36" font-family="Noto Sans SC, sans-serif" font-size="15" fill="#B49472">北 ↑</text>
+
+          <!-- 路线 D1 到达与跨年 -->
+          <path d="M120,392 L472,348 L556,400" fill="none" stroke="#E8912D" stroke-width="5" stroke-dasharray="12 9" marker-end="url(#arr-gold)" opacity="0.95"/>
+          <!-- 路线 D2 早市 + 老城 -->
+          <path d="M472,348 L395,205 L120,392 L168,318 L196,368 L212,268" fill="none" stroke="#F0432E" stroke-width="5" stroke-dasharray="12 9" marker-end="url(#arr-red)" opacity="0.95"/>
+          <!-- 路线 D3 海岸：先南下八大关，再北上台东吃午饭，最后东进奥帆—小麦岛 -->
+          <path d="M472,348 L330,408 L536,228 L560,398 L668,414" fill="none" stroke="#2E7FA8" stroke-width="5" stroke-dasharray="12 9" marker-end="url(#arr-blue)" opacity="0.95"/>
+          <!-- 路线 D4 返程 -->
+          <path d="M472,348 L438,314 L120,392" fill="none" stroke="#2FA77E" stroke-width="5" stroke-dasharray="12 9" marker-end="url(#arr-mint)" opacity="0.95"/>
+
+          <!-- 站点 -->
+          <g font-family="Noto Sans SC, sans-serif" font-size="16" fill="#2E2620">
+            <circle cx="120" cy="392" r="15" fill="#FFF8EC" stroke="#2E2620" stroke-width="3.5"/>
+            <text x="120" y="398" text-anchor="middle" font-size="15" font-weight="700">站</text>
+            <text x="120" y="368" text-anchor="middle" font-size="15" font-weight="700">青岛站·栈桥</text>
+
+            <circle cx="395" cy="205" r="15" fill="#FFF8EC" stroke="#F0432E" stroke-width="3.5"/>
+            <text x="395" y="211" text-anchor="middle" font-size="15" font-weight="700" fill="#F0432E">早</text>
+            <text x="395" y="178" text-anchor="middle" font-size="15" font-weight="700">海泊河早市 🥟</text>
+
+            <circle cx="168" cy="318" r="15" fill="#FFF8EC" stroke="#F0432E" stroke-width="3.5"/>
+            <text x="168" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="#F0432E">教</text>
+            <text x="168" y="292" text-anchor="middle" font-size="15" font-weight="700">天主教堂·吕氏</text>
+
+            <circle cx="196" cy="368" r="15" fill="#FFF8EC" stroke="#F0432E" stroke-width="3.5"/>
+            <text x="196" y="374" text-anchor="middle" font-size="15" font-weight="700" fill="#F0432E">山</text>
+            <text x="243" y="374" text-anchor="start" font-size="15" font-weight="700">龙江路·小鱼山</text>
+
+            <circle cx="212" cy="268" r="15" fill="#FFF8EC" stroke="#F0432E" stroke-width="3.5"/>
+            <text x="212" y="274" text-anchor="middle" font-size="15" font-weight="700" fill="#F0432E">鲍</text>
+            <text x="212" y="242" text-anchor="middle" font-size="15" font-weight="700">大鲍岛·中山路</text>
+
+            <circle cx="330" cy="408" r="15" fill="#FFF8EC" stroke="#2E7FA8" stroke-width="3.5"/>
+            <text x="330" y="414" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7FA8">关</text>
+            <text x="330" y="444" text-anchor="middle" font-size="15" font-weight="700">八大关·二浴</text>
+
+            <circle cx="536" cy="228" r="15" fill="#FFF8EC" stroke="#2E7FA8" stroke-width="3.5"/>
+            <text x="536" y="234" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7FA8">台</text>
+            <text x="536" y="202" text-anchor="middle" font-size="15" font-weight="700">台东 · 午餐&夜市</text>
+
+            <circle cx="560" cy="398" r="15" fill="#FFF8EC" stroke="#2E7FA8" stroke-width="3.5"/>
+            <text x="560" y="404" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7FA8">奥</text>
+            <text x="560" y="434" text-anchor="middle" font-size="15" font-weight="700">奥帆·情人坝</text>
+
+            <circle cx="668" cy="414" r="15" fill="#FFF8EC" stroke="#2E7FA8" stroke-width="3.5"/>
+            <text x="668" y="420" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7FA8">麦</text>
+            <text x="668" y="450" text-anchor="middle" font-size="15" font-weight="700">小麦岛</text>
+
+            <circle cx="438" cy="314" r="15" fill="#FFF8EC" stroke="#2FA77E" stroke-width="3.5"/>
+            <text x="438" y="320" text-anchor="middle" font-size="15" font-weight="700" fill="#2FA77E">云</text>
+            <text x="398" y="292" text-anchor="middle" font-size="15" font-weight="700">云上海天</text>
+          </g>
+
+          <!-- 酒店枢纽 -->
+          <g>
+            <polygon points="472,318 480,340 503,340 485,354 491,376 472,362 453,376 459,354 441,340 464,340" fill="#F0432E" stroke="#2E2620" stroke-width="3"/>
+            <text x="472" y="298" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="17" font-weight="900" fill="#2E2620">酒店 · 五四广场</text>
+          </g>
+
+          <!-- 注记 -->
+          <text x="300" y="352" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#B49472">地铁 3 号线 / 打车 20 分钟</text>
+          <text x="64" y="60" font-family="ZCOOL KuaiLe, Noto Sans SC, sans-serif" font-size="22" fill="#F0432E">西 · 老城</text>
+          <text x="620" y="60" font-family="ZCOOL KuaiLe, Noto Sans SC, sans-serif" font-size="22" fill="#2E7FA8">东 · 海岸</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <span class="sw-d1"><i class="swatch"></i>D1 到达·跨年</span>
+        <span class="sw-d2"><i class="swatch"></i>D2 早市+老城</span>
+        <span class="sw-d3"><i class="swatch"></i>D3 海岸线</span>
+        <span class="sw-d4"><i class="swatch"></i>D4 返程</span>
+      </div>
+      <figcaption>四天都从五四广场出发：第二天先北上吃海泊河早市、再向西扎进老城，第三天沿东岸海边走，第一、四天只在青岛站—浮山湾一线活动。</figcaption>
+    </figure>
+  </section>
+
+  <!-- Day 1 -->
+  <section class="card d1r" aria-label="第一天路线">
+    <div class="card-head">
+      <div class="day-dot d1">D1</div>
+      <h2>到达 + 海边跨年</h2>
+      <span class="wx-tag">小雪❄ 体感 −11℃</span>
+    </div>
+    <ol class="route">
+      <li><span class="pin">1</span><div class="stop-txt"><div class="t">14:30</div><div class="n">青岛站到站</div><p>德式老车站拍两张。今天不逛栈桥，海鸥留到明早。</p></div></li>
+      <li><span class="pin">2</span><div class="stop-txt"><div class="t">15:00</div><div class="n">午餐 · 33号大院总店 🥘</div><p>20 多年本帮菜老店，站旁步行可达。当家肉、海肠捞饭、全家福水饺。下午茶时段不排队。</p></div></li>
+      <li><span class="pin">3</span><div class="stop-txt"><div class="t">16:30</div><div class="n">酒店办入住</div><p>地铁 3 号线约 20 分钟。放行李、换防风外套。</p></div></li>
+      <li><span class="pin">4</span><div class="stop-txt"><div class="t">19:00</div><div class="n">浮山湾「冬日鸥遇」市集</div><p>晚饭不排正餐：市集小吃摊或外卖。奥帆沿海看灯光，站位选五四广场一侧。</p></div></li>
+      <li><span class="pin">5</span><div class="stop-txt"><div class="t">00:00</div><div class="n">海边倒数 🎆</div><p>速战速决，走回酒店约 10 分钟，来碗热的。</p></div></li>
+    </ol>
+    <div class="callout"><strong>防风装备：</strong>羽绒服 + 硬壳 + 帽子围巾手套 + 暖宝宝。每冻 20–30 分钟钻室内回暖（市集棚 / 万象城 / 酒店大堂）。风雪太大转战曲艺社相声场（19:30 永安大戏院）。</div>
+  </section>
+
+  <!-- Day 2 -->
+  <section class="card d2r" aria-label="第二天路线">
+    <div class="card-head">
+      <div class="day-dot d2">D2</div>
+      <h2>早市 + 老城喂海鸥</h2>
+      <span class="wx-tag">全天冰点下 · 空腹出发</span>
+    </div>
+    <ol class="route">
+      <li><span class="pin">1</span><div class="stop-txt"><div class="t">07:30</div><div class="n">海泊河早市 🥟</div><p>打车定位「海泊河早市」约 15–20 分钟。5:00 开市、11:30 陆续收摊，空腹去！</p></div></li>
+      <li><span class="pin">2</span><div class="stop-txt"><div class="t">10:45</div><div class="n">栈桥喂海鸥 🕊️</div><p>导航搜【栈桥·回澜阁】，太平路一侧进。避开中午顶光。</p></div></li>
+      <li><span class="pin">3</span><div class="stop-txt"><div class="t">11:45</div><div class="n">圣弥厄尔大教堂</div><p>导航搜【圣弥厄尔大教堂·浙江路 15 号】，正门在浙江路，上午光正好。</p></div></li>
+      <li><span class="pin">4</span><div class="stop-txt"><div class="t">13:00</div><div class="n">午餐 · 吕氏疙瘩汤</div><p>教堂旁 20 多年鲁菜老店。早市吃撑了两人分着尝就行。</p></div></li>
+      <li><span class="pin">5</span><div class="stop-txt"><div class="t">14:30</div><div class="n">龙江路漫画街 → 大学路红墙</div><p>彩绘小街慢慢走，转角红墙出镜率最高。拍完往旁边小街走。</p></div></li>
+      <li><span class="pin">6</span><div class="stop-txt"><div class="t">16:00</div><div class="n">信号山公园（傍晚上）🌇</div><p>看全红屋顶 + 栈桥 + 海。和小鱼山二选一，傍晚光最好。</p></div></li>
+      <li><span class="pin">7</span><div class="stop-txt"><div class="t">17:30</div><div class="n">大鲍岛 / 中山路晚饭</div><p>往支巷拐：四方路、黄岛路。劈柴院看一眼就行。</p></div></li>
+    </ol>
+    <div class="callout"><strong>早市打卡路线：</strong>山东大包（大虾包、海菜排骨包，在鞍山路上）→ 冉妹香炸肉丸（农贸市场 5 号门进直走到底，有免费试吃，炸梅肉必点）→ 新吉豆腐脑（本溪路，小份 3.5，咸口胡辣汤浇头）+ 正对面哈饼 → 终点站胖子火烧砂锅馄饨（空调足，全家福馄饨 + 火烧，买了别家的也能坐进来吃）。</div>
+    <div class="callout"><strong>备选：</strong>香满岛包子（肉包 1.5、菜包 1，胡辣汤好喝）、海阳喜饼屋（排队王）、三合面大饼子（1 元一个）。海鲜区早点去货新鲜个头大，晚点去折扣多，旁边有代加工。市场很大能逛一上午，别贪多——是菜市场环境，图的是烟火气。</div>
+  </section>
+
+  <!-- Day 3 -->
+  <section class="card d3r" aria-label="第三天路线">
+    <div class="card-head">
+      <div class="day-dot d3">D3</div>
+      <h2>八大关 + 海岸线</h2>
+      <span class="wx-tag">天气最好的一天 ☀</span>
+    </div>
+    <ol class="route">
+      <li><span class="pin">1</span><div class="stop-txt"><div class="t">09:30</div><div class="n">八大关 + 第二海水浴场</div><p>导航搜【花石楼】或【太平角公园】两头进。往太平角一路、湛山三路拐，红瓦藏在小街里。二浴往下走就到。</p></div></li>
+      <li><span class="pin">2</span><div class="stop-txt"><div class="t">12:00</div><div class="n">午餐 · 福多多家常菜馆</div><p>台东店。海肠捞饭 ¥78 是招牌，配烧烤。本地人盖章。</p></div></li>
+      <li><span class="pin">3</span><div class="stop-txt"><div class="t">14:00</div><div class="n">奥帆中心 → 情人坝 → 小麦岛</div><p>沿海走到哪算哪，小麦岛一圈一小时。坐着吹风也算完成任务。</p></div></li>
+      <li><span class="pin">4</span><div class="stop-txt"><div class="t">17:00</div><div class="n">五四广场日落 + 灯光秀</div><p>「五月的风」就在酒店旁，对岸霓虹倒映海面。</p></div></li>
+      <li><span class="pin">5</span><div class="stop-txt"><div class="t">19:00</div><div class="n">台东步行街夜市 🍢</div><p>排骨米饭、锅贴、烤鱿鱼一路吃。人多，管好手机。</p></div></li>
+    </ol>
+    <div class="callout cool"><strong>为什么放今天：</strong>天气转晴、风力减小，是全程最适合在海边走的一天。开阔海岸线专挑好天给。</div>
+  </section>
+
+  <!-- Day 4 -->
+  <section class="card d4r" aria-label="第四天路线">
+    <div class="card-head">
+      <div class="day-dot d4">D4</div>
+      <h2>收尾 + 返程</h2>
+      <span class="wx-tag">晴 · 18:00 的车</span>
+    </div>
+    <ol class="route">
+      <li><span class="pin">1</span><div class="stop-txt"><div class="t">09:30</div><div class="n">睡到自然醒</div><p>今天只有一个硬指标：18:00 青岛站的火车。</p></div></li>
+      <li><span class="pin">2</span><div class="stop-txt"><div class="t">10:30</div><div class="n">云上海天 或 琴屿路补漏</div><p>轻松版：高层观景 + 逛商场买手信。补漏版：小青岛人少景美。</p></div></li>
+      <li><span class="pin">3</span><div class="stop-txt"><div class="t">13:00</div><div class="n">最后一顿青岛味</div><p>鲅鱼水饺、排骨米饭，哪样没吃补哪样。</p></div></li>
+      <li><span class="pin">4</span><div class="stop-txt"><div class="t">16:00</div><div class="n">出发去青岛站</div><p>打车约 20 分钟。假期返程高峰，16:30 前到站最稳。</p></div></li>
+      <li><span class="pin">5</span><div class="stop-txt"><div class="t">18:00</div><div class="n">返程 🚄</div><p>新年快乐，回家。</p></div></li>
+    </ol>
+  </section>
+
+  <!-- 美食 + 贴士 -->
+  <section class="card" aria-label="美食和贴士">
+    <div class="tape">吃 · 穿 · 住</div>
+    <div class="card-head">
+      <h2>必吃 & 保命贴士</h2>
+      <span class="wx-tag">存好这张</span>
+    </div>
+    <ul class="tag-cloud">
+      <li>海肠捞饭</li>
+      <li>全家福水饺</li>
+      <li>海鲜疙瘩汤</li>
+      <li>排骨米饭</li>
+      <li>椒盐皮皮虾</li>
+      <li>锅贴</li>
+      <li>袋装啤酒</li>
+    </ul>
+    <div class="shop-list">
+      <div class="shop"><span class="badge">本帮菜</span><p><b>33号大院</b>｜总店青岛站旁（12.31 午餐），当家肉 + 海肠捞饭 + 全家福水饺，人均 65</p></div>
+      <div class="shop"><span class="badge">鲁菜</span><p><b>吕氏疙瘩汤</b>｜天主教堂旁，疙瘩汤 + 炸虾仁 + 全家福水饺</p></div>
+      <div class="shop"><span class="badge">家常</span><p><b>福多多</b>｜台东店，海肠捞饭 ¥78 + 烧烤</p></div>
+      <div class="shop"><span class="badge">水饺</span><p><b>双合园</b>｜海鲜水饺，备选</p></div>
+      <div class="shop"><span class="badge">海鲜</span><p><b>鸿顺大排档</b>｜椒盐皮皮虾、辣炒海螺片</p></div>
+    </div>
+    <div class="tips">
+      <div class="tip-row"><span class="no">01</span><p><b>穿衣</b>：羽绒服 + 防风外壳 + 帽子围巾加绒手套 + 暖宝宝。防滑鞋必穿（31 号可能有雪）。</p></div>
+      <div class="tip-row"><span class="no">02</span><p><b>海鸥</b>：早上八九点最给面子，下午吃饱了不理人。风大时飞得低，更出片。</p></div>
+      <div class="tip-row"><span class="no">03</span><p><b>预约</b>：海军博物馆要提前 7 天约（周一闭馆）。教堂内部 10 元现场买。啤酒博物馆已闭馆，不安排。</p></div>
+      <div class="tip-row"><span class="no">04</span><p><b>电子设备</b>：低温掉电快，手机贴暖宝宝或揣内袋，充电宝充满。</p></div>
+      <div class="tip-row"><span class="no">05</span><p><b>期望</b>：全市禁放烟花，跨年气氛靠灯光 + 市集 + 人群，别冲着烟花去。</p></div>
+    </div>
+    <footer>依据小红书高赞攻略与 2027 跨年活动汇总整理 · 天气预报 12.28 抓取 · 出行前再核对活动场次<br><a href="index.html" style="color:var(--blue)">← 返回详细行程单</a></footer>
+  </section>
+
+</div>
